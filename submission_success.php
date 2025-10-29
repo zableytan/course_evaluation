@@ -8,8 +8,8 @@ if (!isset($_SESSION[$session_key]) || $_SESSION[$session_key] !== true) {
     exit();
 }
 
-// Clear the session flag after displaying the success message to allow re-submission if needed
-unset($_SESSION[$session_key]);
+// Set a session flag indicating the survey has been completed
+$_SESSION['survey_completed'] = true;
 
 ?>
 <!DOCTYPE html>

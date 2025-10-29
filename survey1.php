@@ -1,5 +1,20 @@
 <?php
 session_start();
+
+// Check if the survey has already been completed
+if (isset($_SESSION['survey_completed']) && $_SESSION['survey_completed'] === true) {
+    header("Location: survey_completed.php");
+    exit();
+}
+
+if (isset($_GET['program'])) {
+    $_SESSION['selected_program'] = $_GET['program'];
+} else if (!isset($_SESSION['selected_program'])) {
+    // If no program is selected and not already in session, redirect to index.php
+    header("Location: index.php");
+    exit();
+}
+
 include_once 'config/db.php';
 
 // Check if this survey has already been submitted in the current session
@@ -13,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $questions = [];
     // The number of questions will be determined dynamically later
     // For now, let's assume a placeholder for the maximum possible questions
-    for ($i = 1; $i <= 35; $i++) { 
+    for ($i = 1; $i <= 35; $i++) {
         $q_name = 'q' . $i;
         $questions[$q_name] = isset($_POST[$q_name]) ? (int)$_POST[$q_name] : null;
     }
@@ -36,10 +51,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $placeholders .= ', ' . $comment_placeholders;
     }
 
+    // Add selected program to columns and placeholders
+    $columns .= ', program';
+    $placeholders .= ', ?';
+
     $values = array_values($questions);
     if (!empty($comments)) {
         $values = array_merge($values, array_values($comments));
     }
+    // Add selected program to values
+    $values[] = $_SESSION['selected_program'];
 
     $sql = "INSERT INTO course_evaluation_responses ($columns, submitted_at) VALUES ($placeholders, NOW())";
     $stmt = $conn->prepare($sql);
@@ -49,6 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (!empty($comments)) {
             $types .= str_repeat('s', count($comments)); // 's' for string comments
         }
+        $types .= 's'; // 's' for the program string
         $stmt->bind_param($types, ...$values);
 
         if ($stmt->execute()) {
@@ -484,6 +506,10 @@ function render_rating($name) {
                 <div class="question-card">
                     <label>5. The course contributed to my development as a socially accountable health professional.</label>
                     <?php render_rating('q30'); ?>
+                </div>
+                <div class="question-card">
+                    <label for="comments_section6">Comments/Suggestions for Section 6:</label>
+                    <textarea id="comments_section6" name="comments_section6" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
                 </div>
             </div>
         

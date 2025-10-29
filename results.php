@@ -1,6 +1,23 @@
 <?php
 require_once __DIR__ . '/config/db.php';
 
+$selected_area = isset($_GET['area']) ? $_GET['area'] : 'area1';
+$selected_program = isset($_GET['program']) ? $_GET['program'] : '';
+
+// Initialize $selected_area to a default value or remove if no longer needed
+// $selected_area = isset($_GET['area']) && isset($areas[$_GET['area']]) ? $_GET['area'] : 'area1';
+// $area = $areas[$selected_area];
+
+// Fetch distinct programs from the database
+$programs = [];
+$program_query = "SELECT DISTINCT program FROM course_evaluation_responses WHERE program IS NOT NULL AND program != '' ORDER BY program";
+$program_result = $conn->query($program_query);
+if ($program_result) {
+    while ($row = $program_result->fetch_assoc()) {
+        $programs[] = $row['program'];
+    }
+}
+
 $areas = [
     'area1' => [
             'name' => 'Faculty Evaluation (Classroom and Clinical)',
@@ -285,6 +302,9 @@ $sql = "SELECT COUNT(*) as cnt";
     $sql .= " FROM {$area['table']}";
 
     $where_clauses = [];
+    if (!empty($selected_program)) {
+        $where_clauses[] = "program = '" . $conn->real_escape_string($selected_program) . "'";
+    }
 
     if (!empty($where_clauses)) {
         $sql .= " WHERE " . implode(" AND ", $where_clauses);
@@ -316,115 +336,270 @@ if ($res && $row = $res->fetch_assoc()) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Survey Results</title>
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f6f8fa; margin: 0; }
-        .container { max-width: 900px; margin: 40px auto; background: #fff; padding: 32px 24px; border-radius: 14px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
-        h2 { text-align: center; color: #2d3a4a; margin-bottom: 18px; }
-        .area-select {
-            text-align: center;
-            margin-bottom: 30px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px 20px; /* Increased horizontal gap */
-            align-items: center;
-        }
-        .area-select > div {
-            display: flex;
-            align-items: center;
-            gap: 5px; /* Space between label and select */
-        }
-        .area-select label {
-            white-space: nowrap;
-            font-weight: 500;
-            color: #3b4a5a;
-        }
-        .area-select select {
-            flex-grow: 1;
-            min-width: 180px;
-            max-width: 250px;
-            padding: 8px 16px;
-            border-radius: 6px;
-            border: 1.5px solid #c3d2f7;
-            font-size: 1rem;
-            background-color: #f8fafc;
-            color: #3b4a5a;
-        }
-        .area-select select:focus {
-            outline: none;
-            border-color: #186098;
-            box-shadow: 0 0 0 2px rgba(24, 96, 152, 0.2);
-        }
-        /* Responsive adjustments for smaller screens */
-        @media (max-width: 768px) {
-            .area-select {
-                flex-direction: column;
-                gap: 15px;
-            }
-            .area-select > div {
-                width: 100%;
-                justify-content: center;
-            }
-            .area-select select {
-                max-width: 100%;
-            }
-        }
-        select { padding: 8px 16px; border-radius: 6px; border: 1.5px solid #c3d2f7; font-size: 1rem; }
-        table { width: 100%; border-collapse: collapse; margin-top: 18px; background: #f8fafc; }
-        th, td { padding: 12px 10px; text-align: left; }
-        th { background: #eaf3ff; color: #2d6be6; font-weight: 600; }
-        tr:nth-child(even) { background: #f0f4fa; }
-        tr:nth-child(odd) { background: #f8fafc; }
-        .summary { margin: 18px 0 0 0; color: #3b4a5a; font-size: 1.05rem; }
-        .subarea-header td {
-            background: #e0eaff !important;
-            color: #2d6be6 !important;
-            font-weight: 600;
-            font-size: 1.05rem;
-            border-top: 2px solid #b3cfff;
-        }
+         body {
+             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+             background-color: #f4f7fa;
+             color: #333;
+             line-height: 1.6;
+             margin: 0;
+             padding: 0;
+         }
 
-        /* Responsive adjustments */
-        @media (max-width: 1024px) {
-            .container {
-                max-width: 95%;
-                margin: 20px auto;
-                padding: 20px;
-            }
-            h2 { font-size: 1.8rem; }
-            select { font-size: 0.95rem; padding: 6px 12px; }
-            th, td { font-size: 0.9rem; padding: 10px 8px; }
-            .subarea-header td { font-size: 1rem; }
-            .summary { font-size: 1rem; }
-        }
+         .filter-section {
+             margin-bottom: 20px;
+             padding: 15px;
+             background-color: #eaf3ff;
+             border-radius: 8px;
+             border: 1px solid #c3d2f7;
+             display: flex;
+             justify-content: center;
+             align-items: center;
+             gap: 20px;
+             flex-wrap: wrap;
+         }
 
-        @media (max-width: 768px) {
-            .container {
-                max-width: 100%;
-                margin: 0 auto;
-                padding: 15px;
-                border-radius: 0;
-            }
-            h2 { font-size: 1.5rem; }
-            select { width: 100%; margin-top: 10px; }
-            th, td { font-size: 0.85rem; padding: 8px 6px; }
-            .subarea-header td { font-size: 0.95rem; }
-            .summary { font-size: 0.95rem; }
-        }
+         .filter-section label {
+             font-weight: 600;
+             color: #2d6be6;
+         }
 
-        @media (max-width: 480px) {
-            h2 { font-size: 1.3rem; }
-            th, td { font-size: 0.8rem; padding: 6px 4px; }
-            .subarea-header td { font-size: 0.9rem; }
-            .summary { font-size: 0.9rem; }
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h2>Survey Results</h2>
+         .filter-section select,
+         .filter-section button {
+             padding: 10px 15px;
+             border-radius: 5px;
+             border: 1px solid #a8c3f7;
+             font-size: 1rem;
+             background-color: #ffffff;
+             color: #3b4a5a;
+             cursor: pointer;
+             transition: all 0.3s ease;
+         }
 
-        <div class="summary">
-            Total Responses: <strong><?= $total_responses ?></strong><br>
+         .filter-section select:focus,
+         .filter-section button:focus {
+             outline: none;
+             border-color: #186098;
+             box-shadow: 0 0 0 2px rgba(24, 96, 152, 0.2);
+         }
+
+         .filter-section button {
+             background-color: #2d6be6;
+             color: #ffffff;
+             border-color: #2d6be6;
+         }
+
+         .filter-section button:hover {
+             background-color: #186098;
+             border-color: #186098;
+         }
+
+         @media (max-width: 768px) {
+             .filter-section {
+                 flex-direction: column;
+                 gap: 10px;
+             }
+             .filter-section select,
+             .filter-section button {
+                 width: 100%;
+             }
+         }
+
+         .container {
+             max-width: 1200px;
+             margin: 30px auto;
+             background-color: #ffffff;
+             padding: 30px;
+             border-radius: 12px;
+             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+         }
+
+         h1 {
+             color: #186098;
+             text-align: center;
+             margin-bottom: 30px;
+             font-size: 2.5rem;
+         }
+
+         h2 {
+             color: #2d6be6;
+             text-align: center;
+             margin-bottom: 30px;
+             font-size: 2rem;
+         }
+
+         /* Responsive adjustments for smaller screens */
+         @media (max-width: 768px) {
+             .area-select {
+                 flex-direction: column;
+                 gap: 15px;
+             }
+
+             .area-select > div {
+                 width: 100%;
+                 justify-content: center;
+             }
+
+             .area-select select {
+                 max-width: 100%;
+             }
+         }
+
+         select {
+             padding: 8px 16px;
+             border-radius: 6px;
+             border: 1.5px solid #c3d2f7;
+             font-size: 1rem;
+         }
+
+         table {
+             width: 100%;
+             border-collapse: collapse;
+             margin-top: 18px;
+             background: #f8fafc;
+         }
+
+         th,
+         td {
+             padding: 12px 10px;
+             text-align: left;
+         }
+
+         th {
+             background: #eaf3ff;
+             color: #2d6be6;
+             font-weight: 600;
+         }
+
+         tr:nth-child(even) {
+             background: #f0f4fa;
+         }
+
+         tr:nth-child(odd) {
+             background: #f8fafc;
+         }
+
+         .summary {
+             margin: 18px 0 0 0;
+             color: #3b4a5a;
+             font-size: 1.05rem;
+         }
+
+         .subarea-header td {
+             background: #e0eaff !important;
+             color: #2d6be6 !important;
+             font-weight: 600;
+             font-size: 1.05rem;
+             border-top: 2px solid #b3cfff;
+         }
+
+         /* Responsive adjustments */
+         @media (max-width: 1024px) {
+             .container {
+                 max-width: 95%;
+                 margin: 20px auto;
+                 padding: 20px;
+             }
+
+             h2 {
+                 font-size: 1.8rem;
+             }
+
+             select {
+                 font-size: 0.95rem;
+                 padding: 6px 12px;
+             }
+
+             th,
+             td {
+                 font-size: 0.9rem;
+                 padding: 10px 8px;
+             }
+
+             .subarea-header td {
+                 font-size: 1rem;
+             }
+
+             .summary {
+                 font-size: 1rem;
+             }
+         }
+
+         @media (max-width: 768px) {
+             .container {
+                 max-width: 100%;
+                 margin: 0 auto;
+                 padding: 15px;
+                 border-radius: 0;
+             }
+
+             h2 {
+                 font-size: 1.5rem;
+             }
+
+             select {
+                 width: 100%;
+                 margin-top: 10px;
+             }
+
+             th,
+             td {
+                 font-size: 0.85rem;
+                 padding: 8px 6px;
+             }
+
+             .subarea-header td {
+                 font-size: 0.95rem;
+             }
+
+             .summary {
+                 font-size: 0.95rem;
+             }
+         }
+
+         @media (max-width: 480px) {
+             h2 {
+                 font-size: 1.3rem;
+             }
+
+             th,
+             td {
+                 font-size: 0.8rem;
+                 padding: 6px 4px;
+             }
+
+             .subarea-header td {
+                 font-size: 0.9rem;
+             }
+
+             .summary {
+                 font-size: 0.9rem;
+             }
+         }
+     </style>
+     </head>
+     <body>
+         <div class="container">
+             <h1>Course Evaluation Results</h1>
+
+             <div class="filter-section">
+                 <form action="" method="GET">
+                     <label for="program">Filter by Program:</label>
+                     <select name="program" id="program">
+                         <option value="">All Programs</option>
+                         <?php foreach ($programs as $program_option): ?>
+                             <option value="<?= htmlspecialchars($program_option) ?>" <?= ($selected_program === $program_option) ? 'selected' : '' ?>>
+                                 <?= htmlspecialchars($program_option) ?>
+                             </option>
+                         <?php endforeach; ?>
+                     </select>
+                     <button type="submit">Apply Filter</button>
+                 </form>
+             </div>
+
+             <h2>Survey Results</h2>
+
+             <div class="summary">
+                 Total Responses: <strong><?= $total_responses ?></strong><br>
             Overall Average Rating: <strong><?= $overall_avg_rating ?></strong>
         </div>
         <table>
@@ -441,7 +616,7 @@ if ($res && $row = $res->fetch_assoc()) {
                     <tr class="subarea-header">
                         <td colspan="2" style="background:#e0eaff; color:#2d6be6; font-weight:600; font-size:1.05rem; border-top:2px solid #b3cfff;">
                             <?= htmlspecialchars($sub['title']) ?>
-                            <button type="button" onclick="viewComments('<?= $selected_area ?>', '<?= $sub_idx + 1 ?>', '<?= htmlspecialchars($sub['title']) ?>')" style="margin-left: 10px; padding: 5px 10px; background-color: #2d6be6; color: white; border: none; border-radius: 5px; cursor: pointer;">View Comments</button>
+                            <button type="button" onclick="viewComments('<?= $sub_idx + 1 ?>', '<?= htmlspecialchars($sub['title']) ?>', '<?= htmlspecialchars($selected_program) ?>')" style="margin-left: 10px; padding: 5px 10px; background-color: #2d6be6; color: white; border: none; border-radius: 5px; cursor: pointer;">View Comments</button>
                         </td>
                     </tr>
                     <?php foreach ($sub['questions'] as $j => $i): ?>
@@ -496,12 +671,17 @@ if ($res && $row = $res->fetch_assoc()) {
     </div>
 
     <script>
-        function viewComments(area, sectionIndex, sectionTitle) {
+        function viewComments(sectionIndex, sectionTitle, program) {
             document.getElementById('modalSectionTitle').innerText = sectionTitle;
             document.getElementById('modalCommentsContent').innerText = 'Loading comments...';
             document.getElementById('commentModal').style.display = 'block';
 
-            fetch(`fetch_comments.php?area=${area}&section=${sectionIndex}`)
+            let fetchUrl = `fetch_comments.php?section=${sectionIndex}`;
+            if (program) {
+                fetchUrl += `&program=${encodeURIComponent(program)}`;
+            }
+
+            fetch(fetchUrl)
                 .then(response => response.json())
                 .then(data => {
                     const commentsContent = document.getElementById('modalCommentsContent');
