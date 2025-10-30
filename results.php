@@ -3,6 +3,7 @@ require_once __DIR__ . '/config/db.php';
 
 $selected_area = isset($_GET['area']) ? $_GET['area'] : 'area1';
 $selected_program = isset($_GET['program']) ? $_GET['program'] : '';
+$selected_role = isset($_GET['role']) ? $_GET['role'] : '';
 
 // Initialize $selected_area to a default value or remove if no longer needed
 // $selected_area = isset($_GET['area']) && isset($areas[$_GET['area']]) ? $_GET['area'] : 'area1';
@@ -11,12 +12,21 @@ $selected_program = isset($_GET['program']) ? $_GET['program'] : '';
 // Fetch distinct programs from the database
 $programs = [];
 $program_query = "SELECT DISTINCT program FROM course_evaluation_responses WHERE program IS NOT NULL AND program != '' ORDER BY program";
+$role_query = "SELECT DISTINCT role FROM course_evaluation_responses WHERE role IS NOT NULL AND role != '' ORDER BY role";
 $program_result = $conn->query($program_query);
-if ($program_result) {
-    while ($row = $program_result->fetch_assoc()) {
-        $programs[] = $row['program'];
+    if ($program_result) {
+        while ($row = $program_result->fetch_assoc()) {
+            $programs[] = $row['program'];
+        }
     }
-}
+
+    $roles = [];
+    $role_result = $conn->query($role_query);
+    if ($role_result) {
+        while ($row = $role_result->fetch_assoc()) {
+            $roles[] = $row['role'];
+        }
+    }
 
 $areas = [
     'area1' => [
@@ -306,6 +316,10 @@ $sql = "SELECT COUNT(*) as cnt";
         $where_clauses[] = "program = '" . $conn->real_escape_string($selected_program) . "'";
     }
 
+    if (!empty($selected_role)) {
+        $where_clauses[] = "role = '" . $conn->real_escape_string($selected_role) . "'";
+    }
+
     if (!empty($where_clauses)) {
         $sql .= " WHERE " . implode(" AND ", $where_clauses);
     }
@@ -585,13 +599,24 @@ if ($res && $row = $res->fetch_assoc()) {
                  <form action="" method="GET">
                      <label for="program">Filter by Program:</label>
                      <select name="program" id="program">
-                         <option value="">All Programs</option>
-                         <?php foreach ($programs as $program_option): ?>
-                             <option value="<?= htmlspecialchars($program_option) ?>" <?= ($selected_program === $program_option) ? 'selected' : '' ?>>
-                                 <?= htmlspecialchars($program_option) ?>
-                             </option>
-                         <?php endforeach; ?>
-                     </select>
+                        <option value="">All Programs</option>
+                        <?php foreach ($programs as $program_option): ?>
+                            <option value="<?= htmlspecialchars($program_option) ?>" <?= ($selected_program === $program_option) ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($program_option) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="role">Filter by Role:</label>
+                    <select name="role" id="role">
+                        <option value="">All Roles</option>
+                        <?php foreach ($roles as $role_option): ?>
+                            <option value="<?= htmlspecialchars($role_option) ?>" <?= ($selected_role === $role_option) ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($role_option) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
                      <button type="submit">Apply Filter</button>
                  </form>
              </div>

@@ -1,6 +1,11 @@
 <?php
 session_start();
 session_destroy();
+
+// Prevent caching
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -45,5 +50,12 @@ session_destroy();
         <h2>Survey Completed!</h2>
         <p>You have successfully completed the survey. Thank you for your participation.</p>
     </div>
+    <script>
+        // Disable back button
+        history.pushState(null, null, location.href);
+        window.addEventListener('popstate', function () {
+            history.pushState(null, null, location.href);
+        });
+    </script>
 </body>
 </html>
