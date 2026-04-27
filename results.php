@@ -402,9 +402,19 @@ if ($res && $row = $res->fetch_assoc()) {
              border-color: #2d6be6;
          }
 
+         .filter-section .btn-print {
+             background-color: #28a745;
+             border-color: #28a745;
+         }
+
          .filter-section button:hover {
              background-color: #186098;
              border-color: #186098;
+         }
+
+         .filter-section .btn-print:hover {
+             background-color: #218838;
+             border-color: #1e7e34;
          }
 
          @media (max-width: 768px) {
@@ -618,6 +628,7 @@ if ($res && $row = $res->fetch_assoc()) {
                         <?php endforeach; ?>
                     </select>
                      <button type="submit">Apply Filter</button>
+                      <button type="button" class="btn-print" onclick="printResults()">Print Results</button>
                  </form>
              </div>
 
@@ -696,6 +707,13 @@ if ($res && $row = $res->fetch_assoc()) {
     </div>
 
     <script>
+        function printResults() {
+            const area = '<?= $selected_area ?>';
+            const program = encodeURIComponent('<?= $selected_program ?>');
+            const role = encodeURIComponent('<?= $selected_role ?>');
+            window.open(`print_results.php?area=${area}&program=${program}&role=${role}`, '_blank');
+        }
+
         function viewComments(sectionIndex, sectionTitle, program) {
             document.getElementById('modalSectionTitle').innerText = sectionTitle;
             document.getElementById('modalCommentsContent').innerText = 'Loading comments...';

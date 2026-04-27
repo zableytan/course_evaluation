@@ -1,4 +1,5 @@
 <?php
+session_start();
 include 'config/db.php'; // Include the database connection file
 
 $programs = [];
@@ -110,15 +111,12 @@ $conn->close();
 <body>
     <div class="container">
         <img src="DMSF_Logo.png" alt="Logo" class="logo">
-        <h2>FACULTY EVALUATION</h2>
+        <h2>COURSE EVALUATION</h2>
         <div class="info-box" style="background-color: #e0f7fa; border-left: 5px solid #00bcd4; padding: 15px; margin-bottom: 20px; border-radius: 8px; text-align: left;">
             <p style="margin: 0; font-size: 1.1em; color: #006064; font-weight: 600;">Dear Student,</p>
-            <p style="margin: 10px 0 0; font-size: 0.95em; color: #00796b;">The Accreditation and Quality Assurance Office of Davao Medical School Foundation is currently conducting a pilot testing of the Faculty and Course Evaluation Forms. This activity aims to ensure that our evaluation tools are clear, relevant, and effective in capturing your feedback about teaching and course delivery.</p>
-            <p style="margin: 10px 0 0; font-size: 0.95em; color: #00796b;">You have been selected as one of the respondents to try out the evaluation forms. As part of this pilot testing, as you evaluate your instructors or course, evaluate the form itself. Your role is to go through each item carefully and provide your comments or suggestions—particularly on the clarity of wording, appropriateness, and overall usability of the form. Type your comments or concerns in the comment section.</p>
-            <p style="margin: 10px 0 0; font-size: 0.95em; color: #00796b;">Your technical feedback will be valuable in improving the final version of the evaluation forms that will be used by all students in the future. Please be assured that your responses will be kept confidential and will be used solely for quality improvement purposes.</p>
-            <p style="margin: 10px 0 0; font-size: 0.95em; color: #00796b;">Thank you for your time and for contributing to the continuous improvement of our academic processes.</p>
-            <p style="margin: 10px 0 0; font-size: 0.95em; color: #00796b;">Sincerely,</p>
-            <p style="margin: 10px 0 0; font-size: 0.95em; color: #00796b;">Accreditation and Quality Assurance Office</p>
+            <p style="margin: 10px 0 0; font-size: 0.95em; color: #00796b;">Davao Medical School Foundation is pilot testing new evaluation forms to improve teaching and course delivery. Please evaluate your courses and provide feedback on the form's clarity and usability in the comments section.</p>
+            <p style="margin: 10px 0 0; font-size: 0.95em; color: #00796b;">Your confidential responses are valuable for quality improvement. Thank you for your contribution.</p>
+            <p style="margin: 10px 0 0; font-size: 0.95em; color: #00796b;">Sincerely,<br>Accreditation and Quality Assurance Office</p>
         </div>
         <button type="button" id="nextButton">Next</button>
 
@@ -154,9 +152,28 @@ $conn->close();
         document.getElementById('startSurveyButton').addEventListener('click', function() {
             const program = document.getElementById('program').value;
             const role = document.getElementById('role').value;
+            const userId = 'user_' + Math.random().toString(36).substring(2, 15); // Generate a dummy user ID
 
             if (program && role) {
-                window.location.href = `survey1.php?program=${encodeURIComponent(program)}&role=${encodeURIComponent(role)}`;
+                fetch('set_session_variables.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `program=${encodeURIComponent(program)}&role=${encodeURIComponent(role)}&user_id=${encodeURIComponent(userId)}`
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        window.location.href = `survey1.php`;
+                    } else {
+                        alert('Failed to set session variables. Please try again.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('An error occurred. Please try again.');
+                });
             } else {
                 alert('Please select both a program and a role.');
             }

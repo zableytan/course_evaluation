@@ -51,19 +51,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $placeholders .= ', ' . $comment_placeholders;
     }
 
-    $role = $_GET['role'] ?? null; // Capture role from GET parameter
+    $role = $_SESSION['user_role'] ?? null; // Capture role from session variable
 
-    // Add selected program and role to columns and placeholders
-    $columns .= ', program, role';
-    $placeholders .= ', ?, ?';
+    // Add selected program, role, user_id, and user_role to columns and placeholders
+    $columns .= ', program, role, user_id, user_role';
+    $placeholders .= ', ?, ?, ?, ?';
 
     $values = array_values($questions);
     if (!empty($comments)) {
         $values = array_merge($values, array_values($comments));
     }
-    // Add selected program and role to values
+    // Add selected program, role, user_id, and user_role to values
     $values[] = $_SESSION['selected_program'];
     $values[] = $role;
+    $values[] = $_SESSION['user_id'];
+    $values[] = $_SESSION['user_role'];
 
     $sql = "INSERT INTO course_evaluation_responses ($columns, submitted_at) VALUES ($placeholders, NOW())";
     $stmt = $conn->prepare($sql);
@@ -73,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (!empty($comments)) {
             $types .= str_repeat('s', count($comments)); // 's' for string comments
         }
-        $types .= 'ss'; // 's' for the program string and 's' for the role string
+        $types .= 'ssss'; // 's' for the program string, 's' for the role string, 's' for user_id, and 's' for user_role
         $stmt->bind_param($types, ...$values);
 
         if ($stmt->execute()) {
@@ -180,7 +182,11 @@ function render_rating($name) {
             justify-content: center;
         }
         .rating-bar input[type="radio"] {
-            display: none;
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
         }
         .rating-bar label {
             display: inline-block;
@@ -352,7 +358,7 @@ function render_rating($name) {
                 </div>
                 <div class="question-card">
                     <label for="comments_section1">Please provide your comments, suggestions, or clarifications to further improve this section.</label>
-                    <textarea id="comments_section1" name="comments_section1" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                    <textarea id="comments_section1" name="comments_section1" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" required></textarea>
                 </div>
             </div>
         
@@ -384,7 +390,7 @@ function render_rating($name) {
                 </div>
                 <div class="question-card">
                     <label for="comments_section2">Please provide your comments, suggestions, or clarifications to further improve this section.</label>
-                    <textarea id="comments_section2" name="comments_section2" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                    <textarea id="comments_section2" name="comments_section2" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" required></textarea>
                 </div>
             </div>
         
@@ -416,7 +422,7 @@ function render_rating($name) {
                 </div>
                 <div class="question-card">
                     <label for="comments_section3">Please provide your comments, suggestions, or clarifications to further improve this section.</label>
-                    <textarea id="comments_section3" name="comments_section3" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                    <textarea id="comments_section3" name="comments_section3" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" required></textarea>
                 </div>
             </div>
         
@@ -448,7 +454,7 @@ function render_rating($name) {
                 </div>
                 <div class="question-card">
                     <label for="comments_section4">Please provide your comments, suggestions, or clarifications to further improve this section.</label>
-                    <textarea id="comments_section4" name="comments_section4" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                    <textarea id="comments_section4" name="comments_section4" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" required></textarea>
                 </div>
             </div>
         
@@ -480,7 +486,7 @@ function render_rating($name) {
                 </div>
                 <div class="question-card">
                     <label for="comments_section5">Please provide your comments, suggestions, or clarifications to further improve this section.</label>
-                    <textarea id="comments_section5" name="comments_section5" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                    <textarea id="comments_section5" name="comments_section5" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" required></textarea>
                 </div>
             </div>
         
@@ -512,7 +518,7 @@ function render_rating($name) {
                 </div>
                 <div class="question-card">
                     <label for="comments_section6">Please provide your comments, suggestions, or clarifications to further improve this section.</label>
-                    <textarea id="comments_section6" name="comments_section6" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                    <textarea id="comments_section6" name="comments_section6" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" required></textarea>
                 </div>
             </div>
         
@@ -544,11 +550,33 @@ function render_rating($name) {
                 </div>
                 <div class="question-card">
                     <label for="comments_section7">Please provide your comments, suggestions, or clarifications to further improve this section.</label>
-                    <textarea id="comments_section7" name="comments_section7" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;"></textarea>
+                    <textarea id="comments_section7" name="comments_section7" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" required></textarea>
                 </div>
             </div>
             <button type="submit">Submit Survey</button>
         </form>
     </div>
+    <script>
+        // Save form data to localStorage
+        document.querySelectorAll('input, textarea').forEach(item => {
+            item.addEventListener('input', event => {
+                localStorage.setItem(event.target.name, event.target.value);
+            });
+        });
+
+        // Load form data from localStorage
+        window.addEventListener('load', () => {
+            document.querySelectorAll('input, textarea').forEach(item => {
+                if (localStorage.getItem(item.name)) {
+                    item.value = localStorage.getItem(item.name);
+                }
+            });
+        });
+
+        // Clear localStorage on successful form submission
+        document.querySelector('form').addEventListener('submit', () => {
+            localStorage.clear();
+        });
+    </script>
 </body>
 </html>
