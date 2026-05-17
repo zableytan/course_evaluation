@@ -1,0 +1,156 @@
+[18-May-2026 03:16:33 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:16:33 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:16:33 Asia/Manila] PHP Warning:  require_once(C:\laragon\www\SagrexV2\public/../views/errors/500.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:16:33 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\laragon\www\SagrexV2\public/../views/errors/500.php' (include_path='.;C:/laragon/etc/php/pear') in C:\laragon\www\SagrexV2\public\index.php:55
+Stack trace:
+#0 [internal function]: {closure}(Object(Error))
+#1 {main}
+  thrown in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:16:34 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:16:34 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:16:34 Asia/Manila] PHP Warning:  require_once(C:\laragon\www\SagrexV2\public/../views/errors/500.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:16:34 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\laragon\www\SagrexV2\public/../views/errors/500.php' (include_path='.;C:/laragon/etc/php/pear') in C:\laragon\www\SagrexV2\public\index.php:55
+Stack trace:
+#0 [internal function]: {closure}(Object(Error))
+#1 {main}
+  thrown in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:16:34 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:16:34 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:16:34 Asia/Manila] PHP Warning:  require_once(C:\laragon\www\SagrexV2\public/../views/errors/500.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:16:34 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\laragon\www\SagrexV2\public/../views/errors/500.php' (include_path='.;C:/laragon/etc/php/pear') in C:\laragon\www\SagrexV2\public\index.php:55
+Stack trace:
+#0 [internal function]: {closure}(Object(Error))
+#1 {main}
+  thrown in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:16:35 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:16:35 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:16:35 Asia/Manila] PHP Warning:  require_once(C:\laragon\www\SagrexV2\public/../views/errors/500.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:16:35 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\laragon\www\SagrexV2\public/../views/errors/500.php' (include_path='.;C:/laragon/etc/php/pear') in C:\laragon\www\SagrexV2\public\index.php:55
+Stack trace:
+#0 [internal function]: {closure}(Object(Error))
+#1 {main}
+  thrown in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:17:50 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:17:50 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:17:50 Asia/Manila] PHP Warning:  require_once(C:\laragon\www\SagrexV2\public/../views/errors/500.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:17:50 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\laragon\www\SagrexV2\public/../views/errors/500.php' (include_path='.;C:/laragon/etc/php/pear') in C:\laragon\www\SagrexV2\public\index.php:55
+Stack trace:
+#0 [internal function]: {closure}(Object(Error))
+#1 {main}
+  thrown in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:18:04 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:18:04 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:18:04 Asia/Manila] PHP Warning:  require_once(C:\laragon\www\SagrexV2\public/../views/errors/500.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:18:04 Asia/Manila] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\laragon\www\SagrexV2\public/../views/errors/500.php' (include_path='.;C:/laragon/etc/php/pear') in C:\laragon\www\SagrexV2\public\index.php:55
+Stack trace:
+#0 [internal function]: {closure}(Object(Error))
+#1 {main}
+  thrown in C:\laragon\www\SagrexV2\public\index.php on line 55
+[18-May-2026 03:19:46 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:19:46 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:19:46 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:19:46 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:19:47 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:19:47 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:19:47 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:19:47 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:19:47 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:19:47 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:19:47 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:19:47 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:19:47 Asia/Manila] PHP Warning:  require_once(views/auth/login.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\AuthController.php on line 34
+[18-May-2026 03:19:47 Asia/Manila] Failed opening required 'views/auth/login.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:23:20 Asia/Manila] Insert failed: SQLSTATE[HY000]: General error: 1364 Field 'table_name' doesn't have a default value
+[18-May-2026 03:23:20 Asia/Manila] Failed to log activity: Failed to insert record
+[18-May-2026 03:24:02 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:02 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:03 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:03 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:05 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:05 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:07 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:07 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:08 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:08 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:08 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:08 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:09 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:09 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:16 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:16 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:18 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:18 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:18 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:18 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:18 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:18 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:24:18 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:24:18 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:25:28 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:25:28 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:25:28 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:25:28 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:25:28 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:25:28 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:25:28 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:25:28 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:25:28 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:25:28 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:03 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:03 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:03 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:03 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:03 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:03 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:03 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:03 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:03 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:03 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:05 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:05 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:09 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:09 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:11 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:11 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:11 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:11 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:11 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:11 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:47 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:47 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:48 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:48 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:48 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:48 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:48 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:48 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:50 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:50 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:26:55 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:26:55 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:27:50 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:27:50 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:27:52 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:27:52 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:27:52 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:27:52 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:27:53 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:27:53 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:27:53 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:27:53 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:27:53 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:27:53 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:28:04 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:28:04 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:29:42 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:29:42 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:29:43 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:29:43 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:29:43 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:29:43 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:29:43 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:29:43 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:29:45 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:29:45 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')
+[18-May-2026 03:30:23 Asia/Manila] PHP Warning:  require_once(views/dashboard/index.php): Failed to open stream: No such file or directory in C:\laragon\www\SagrexV2\app\controllers\DashboardController.php on line 34
+[18-May-2026 03:30:23 Asia/Manila] Failed opening required 'views/dashboard/index.php' (include_path='.;C:/laragon/etc/php/pear')

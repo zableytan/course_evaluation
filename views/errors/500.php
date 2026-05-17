@@ -1,0 +1,1 @@
+<?php // Placeholder for 500 error view ?>
